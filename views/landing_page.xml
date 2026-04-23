@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <template id="odooaja_home" name="OdooAja Cloud Console">
+        <t t-call="website.layout">
+            <t t-set="title" t-value="'OdooAja Console'"/>
+            <div id="wrap" class="oe_structure oe_empty bg-light">
+                <section class="s_cover pt96 pb96 bg-primary" data-snippet="s_cover">
+                    <div class="container text-center">
+                        <h1 class="display-3 fw-bold text-white mb-2">My OdooAja Console</h1>
+                        <p class="lead text-white-50">Silakan pilih database/workspace Anda untuk melanjutkan.</p>
+                    </div>
+                </section>
+                
+                <section class="s_features pt64 pb64">
+                    <div class="container">
+                        <div class="row g-4 justify-content-center">
+                            <!-- Database Cards Configuration -->
+                            <t t-set="workspaces" t-value="[
+                                {'name': 'Hospital / HMS', 'code': '18hospital', 'local_code': '18hospital02', 'icon': 'fa-hospital-o', 'desc': 'Klinik dan Rumah Sakit', 'color': 'text-danger'},
+                                {'name': 'Industrial PLTU', 'code': '18pltu', 'local_code': '18pltu01', 'icon': 'fa-industry', 'desc': 'Power Plant &amp; Gate System', 'color': 'text-warning'},
+                                {'name': 'Pemprov NTB SP', 'code': '18ntb-sp', 'local_code': '18ntb_sp', 'icon': 'fa-globe', 'desc': 'Sistem Pemerintah Daerah', 'color': 'text-primary'},
+                                {'name': 'Kost Management', 'code': '18kost', 'local_code': '18kost01', 'icon': 'fa-building', 'desc': 'Kosan &amp; Real Estate', 'color': 'text-success'},
+                                {'name': 'Qurban System', 'code': '18qurban', 'local_code': '18qurban02', 'icon': 'fa-leaf', 'desc': 'Sistem Manajemen Qurban', 'color': 'text-success'},
+                                {'name': 'Universitas Unhan', 'code': '18unhan', 'local_code': '18unhan01', 'icon': 'fa-university', 'desc': 'Sistem ERP Akademik', 'color': 'text-info'},
+                                {'name': 'Infinia Park', 'code': '18infinia_park', 'local_code': '18infiniapark01', 'icon': 'fa-tree', 'desc': 'Taman &amp; Park Management', 'color': 'text-success'},
+                                {'name': 'E-Security Doc', 'code': '18security_doc', 'local_code': '18esecdoc01', 'icon': 'fa-shield', 'desc': 'Dokumen Keamanan &amp; Materai', 'color': 'text-secondary'},
+                                {'name': 'Payroll Hub', 'code': '18payroll', 'local_code': '18payroll', 'icon': 'fa-credit-card', 'desc': 'Sistem Penggajian &amp; HR', 'color': 'text-primary'},
+                            ]"/>
+                            
+                            <t t-foreach="workspaces" t-as="w">
+                                <!-- Dynamic URL Logic -->
+                                <t t-set="is_online" t-value="'odooaja.my.id' in request.httprequest.host"/>
+                                <t t-set="link_url" t-value="'https://' + w['code'] + '.odooaja.my.id/web' if is_online else '/web?db=' + (w.get('local_code') or w['code'])"/>
+                                
+                                <div class="col-lg-4 col-md-6 mb-4">
+                                    <a t-attf-href="#{link_url}" class="text-decoration-none" target="_blank">
+                                        <div class="card h-100 shadow-sm border-0 o_hover_shadow transition-all">
+                                            <div class="card-body p-4 text-center">
+                                                <div class="mb-3">
+                                                    <i t-attf-class="fa #{w['icon']} fa-3x #{w['color']}"></i>
+                                                </div>
+                                                <h4 class="card-title fw-bold text-dark"><t t-esc="w['name']"/></h4>
+                                                <p class="card-text text-muted"><t t-esc="w['desc']"/></p>
+                                            </div>
+                                            <div class="card-footer bg-white border-0 pb-4 text-center">
+                                                <span class="btn btn-outline-primary rounded-pill px-4">
+                                                    Buka Panel <i class="fa fa-arrow-right ms-2"></i>
+                                                </span>
+                                            </div>
+                                        </div>
+                                    </a>
+                                </div>
+                            </t>
+                        </div>
+                    </div>
+                </section>
+                
+                <style>
+                    .o_hover_shadow:hover {
+                        transform: translateY(-5px);
+                        box-shadow: 0 .5rem 1rem rgba(0,0,0,.15)!important;
+                        cursor: pointer;
+                    }
+                    .transition-all {
+                        transition: all 0.3s ease;
+                    }
+                </style>
+            </div>
+        </t>
+    </template>
+</odoo>
